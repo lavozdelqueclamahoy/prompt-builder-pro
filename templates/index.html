@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prompt Builder Pro</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #111, #1e1e1e);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        input, select {
+            width: 80%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #00ff99;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #00cc77;
+        }
+
+        .resultado {
+            background: #222;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔥 Prompt Builder Pro</h1>
+
+<form method="POST">
+    <input type="text" name="idea" placeholder="Idea del video" required><br>
+
+    <select name="estilo">
+        <option>Cinematográfico</option>
+        <option>Comercial</option>
+        <option>Motivacional</option>
+        <option>Bélico</option>
+        <option>Futurista</option>
+    </select><br>
+
+    <select name="formato">
+        <option>Vertical 9:16</option>
+        <option>Horizontal 16:9</option>
+    </select><br>
+
+    <button type="submit">Generar Prompt</button>
+</form>
+
+{% if prompt %}
+<div class="resultado">
+{{ prompt }}
+</div>
+
+<a href="/descargar">
+<button>Descargar .txt</button>
+</a>
+{% endif %}
+
+</body>
+</html>
